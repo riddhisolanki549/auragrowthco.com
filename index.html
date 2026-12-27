@@ -331,7 +331,8 @@
   /* Booking */
   .book-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:56px;align-items:start}
   .book-frame{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(43,24,48,.07)}
-  .book-frame iframe{display:block;width:100%;height:680px;border:0}
+  .book-frame{--crop:206px}
+  .book-frame iframe{display:block;width:100%;height:calc(680px + var(--crop));margin-top:calc(-1 * var(--crop));border:0}
   .book-alt{margin-top:24px;font-size:15.5px;color:#4c3a4b}
   .book-alt a,.foot-brand p a{text-underline-offset:4px}
   .menu-book{display:none}
@@ -372,7 +373,7 @@
   @media (max-width:1020px){
     .hero-grid,.problem-grid,.sprint-grid,.score-layout,.pricing-grid,.book-grid{grid-template-columns:1fr;gap:44px}
     .memo{max-width:520px;transform:none}
-    .dim-panel{position:static}
+    .dim-panel{position:relative;top:auto}
     .nav-links{display:none}
     .menu-btn{display:inline-flex;align-items:center}
     .nav-links.open{
@@ -404,6 +405,7 @@
     .faq summary{font-size:23px}
     .faq .a{padding-right:4px}
     .bar-row{grid-template-columns:96px 1fr}
+    .book-frame{--crop:224px}
     .final{padding:88px 0 80px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -744,7 +746,7 @@
         <span class="eyebrow on-light">Book an intro call</span>
         <h2>Pick a time. <em>Bring your routes.</em></h2>
         <p class="lede">30 minutes on Google Meet to talk through the decision you&rsquo;re facing and whether a Brand Proof Sprint fits.</p>
-        <p class="book-alt">Calendar not loading? <a href="https://calendar.app.google/iBNkchXWuGfYi7xbA" target="_blank" rel="noopener noreferrer">Open the booking page</a>.<br>Prefer email? <a href="mailto:hello@auragrowthco.com">hello@auragrowthco.com</a></p>
+        <p class="book-alt">Calendar not loading, or prefer email? <a href="mailto:hello@auragrowthco.com">hello@auragrowthco.com</a></p>
       </div>
       <div class="book-frame">
         <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0awsxqvl9ZEp9dW2JXL-pj0Ni8Ka8pB70t6NjVipcG8VcqcquVzFvo0MGAt2O2DP26GwPZCrY0?gv=true" title="Book a 30-minute intro call" loading="lazy"></iframe>
